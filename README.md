@@ -25,7 +25,7 @@ cpp-programming/
 ├── algorithms/
 │   ├── searching/linear_binary_search.cpp
 │   └── sorting/bubble_sort.cpp
-└── projects/
+└── projects/\n    ├── bus-reservation/\n    │   └── bus_reservation.cpp\n    └── inventory-management/\n        └── inventory_management.cpp
 ```
 
 ## Included examples
@@ -37,7 +37,7 @@ cpp-programming/
 - **Queue:** circular queue operations (enqueue and dequeue).
 - **Tree:** binary search tree insertion and inorder traversal.
 - **Searching:** linear search and binary search (the sample data is sorted).
-- **Sorting:** bubble sort with an early-exit optimization.
+- **Sorting:** bubble sort with an early-exit optimization.\n- **Bus reservation desk:** seat map, reservation, cancellation, and booking list.\n- **Inventory management desk:** product records, unique SKU validation, stock updates, and search.
 
 ## Learning roadmap
 
@@ -48,7 +48,7 @@ cpp-programming/
 - [x] Linear search, binary search, and bubble sort
 - [ ] More pointer, string, recursion, and file-handling exercises
 - [ ] More sorting algorithms and complexity analysis
-- [ ] University project source code (Bus Reservation and Inventory Management)
+- [x] Portfolio learning implementations for Bus Reservation and Inventory Management (separate from original coursework submissions)
 
 The checklist reports what is present in this repository today. Planned topics and projects are not presented as completed work.
 
