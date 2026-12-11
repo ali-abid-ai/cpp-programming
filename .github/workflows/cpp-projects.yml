@@ -1,0 +1,32 @@
+name: C++ Project Build Checks
+on:
+  push:
+    paths:
+      - "projects/**"
+      - ".github/workflows/cpp-projects.yml"
+  pull_request:
+    paths:
+      - "projects/**"
+      - ".github/workflows/cpp-projects.yml"
+  workflow_dispatch:
+jobs:
+  compile-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up C++ compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Compile Bus Reservation project
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror projects/bus-reservation/bus_reservation.cpp -o /tmp/bus-reservation
+      - name: Compile Inventory Management project
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror projects/inventory-management/inventory_management.cpp -o /tmp/inventory-management
+      - name: Smoke test reservation workflow
+        run: |
+          printf '2\n1\nTest Passenger\n4\n0\n' | /tmp/bus-reservation > /tmp/bus-output.txt
+          grep -q 'Reservation recorded for seat 1' /tmp/bus-output.txt
+          grep -q 'Reserved: 1 | Available: 19' /tmp/bus-output.txt
+      - name: Smoke test inventory workflow
+        run: |
+          printf '1\n0\n' | /tmp/inventory-management > /tmp/inventory-output.txt
+          grep -q 'Wireless keyboard' /tmp/inventory-output.txt
+          grep -q 'LOW' /tmp/inventory-output.txt
